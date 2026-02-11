@@ -1,5 +1,6 @@
 package com.example.webspy
 
+import android.content.Intent
 import android.graphics.pdf.content.PdfPageGotoLinkContent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -31,9 +32,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat.startActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
@@ -148,6 +151,8 @@ fun ChatAreaBottomBar(navController: NavController) {
     val items = listOf("Chats", "Updates", "Communities", "Calls")
     var selectedItems by rememberSaveable { mutableIntStateOf(0) }
 
+    var context = LocalContext.current
+
 
     NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
         items.forEachIndexed { index, string ->
@@ -155,7 +160,25 @@ fun ChatAreaBottomBar(navController: NavController) {
                 selected = selectedItems == index,
                 onClick = {
                     selectedItems = index
-                    //
+                    when(string){
+                        "Chats" -> {
+                            val chatIntent = Intent(context, ChatArea::class.java)
+                            context.startActivity(chatIntent)
+                        }
+                        "Updates" -> {
+                            val updatesIntent = Intent(context, Updates::class.java)
+                            context.startActivity(updatesIntent)
+                        }
+                        "Communities" -> {
+                            val communitiesIntent = Intent(context, Communities::class.java)
+                            context.startActivity(communitiesIntent)
+
+                        }
+                        "Calls" -> {
+                            val callsIntent = Intent(context, Calls::class.java)
+                            context.startActivity(callsIntent)
+                        }
+                    }
                 },
                 label = {Text(string)},
                 icon = {

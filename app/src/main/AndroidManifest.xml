@@ -14,6 +14,15 @@
         android:theme="@style/Theme.WebSpy"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".Calls"
+            android:exported="false" />
+        <activity
+            android:name=".Communities"
+            android:exported="false" />
+        <activity
+            android:name=".Updates"
+            android:exported="false" />
+        <activity
             android:name=".ChatArea"
             android:exported="false" />
         <activity
