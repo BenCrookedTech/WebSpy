@@ -92,39 +92,17 @@ class ChatArea : ComponentActivity() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun ChatAreaTopBar(
-    expanded: Boolean,
-    onDismiss: () -> Unit,
-    threeDots: () -> Unit,
-    modifier: Modifier = Modifier) {
-    TopAppBar(
-        title = {
-            Text(text = "WhatsApp",
-                style = MaterialTheme.typography.headlineSmall)
-        },
-        actions = {
-            IconButton(onClick = threeDots) {
-                Icon(painter = painterResource(id = R.drawable.three_dots), contentDescription = "Three dots")
-            }
-        },
-    )
-    ChatAreaMenu(
-        expanded = expanded,
-        onDismiss = onDismiss,
-    )
-}
+
 @Composable
 fun ChatAreaScreen(modifier: Modifier = Modifier) {
-    var exanded by remember { mutableStateOf(false) }
+    var expanded by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
             ChatAreaTopBar(
-                expanded = exanded,
-                onDismiss = { exanded = false },
-                threeDots = {exanded = true},
+                expanded = expanded,
+                onDismiss = { expanded = false },
+                threeDots = {expanded = true},
             )
         }
     ) {chatScreenPadding->
@@ -204,14 +182,56 @@ fun ChatAreaBottomBar(navController: NavController) {
 @Composable
 fun UpdateScreen(modifier: Modifier = Modifier) {
 
+    var expanded by remember { mutableStateOf(false) }
+
+    Scaffold(
+
+        floatingActionButton = {
+
+        },
+        topBar = {
+            UpdatesTopAppBar(
+                expanded = expanded,
+                onDismiss = { expanded = false },
+                threeDots = { expanded = false }
+            )
+        },
+        modifier = Modifier.fillMaxSize()) {innerPadding->
+        Column(modifier = Modifier.padding(innerPadding)) {
+
+        }
+    }
 }
 
 @Composable
 fun CommunitiesScreen(modifier: Modifier = Modifier) {
+    var expanded by remember { mutableStateOf(false) }
+    Scaffold(topBar = {
+        CommunitiesTopAppBar(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+            threeDots = { expanded = false }
+        )
+    }) {innerPadding->
+        Column(modifier = Modifier.padding(innerPadding)) {
 
+        }
+    }
 }
 
 @Composable
 fun CallScreen(modifier: Modifier = Modifier) {
+    var expanded by remember { mutableStateOf(false) }
 
+    Scaffold(topBar = {
+        CallsTopAppBar(
+            expanded = expanded,
+            onDismiss = { expanded = false },
+            threeDots = { expanded = false }
+        )
+    }) {innerPadding->
+        Column(modifier = Modifier.padding(innerPadding)) {
+
+        }
+    }
 }
